@@ -47,7 +47,7 @@ def build_screen(parent: ctk.CTkFrame) -> None:
         )
         balance_label.pack(side="right")
 
-        border_col = "#3498DB" if case["type"] == "free" else "#E67E22"
+        border_col = case.get("color", "#3498DB")
         hero_card = ctk.CTkFrame(
             parent,
             border_width=2,
@@ -323,7 +323,7 @@ def build_screen(parent: ctk.CTkFrame) -> None:
             row = idx // 3
             col = idx % 3
 
-            border_col = "#3498DB" if case["type"] == "free" else "#E67E22"
+            border_col = case.get("color", "#3498DB")
             card = ctk.CTkFrame(
                 grid_frame,
                 border_width=2,
@@ -346,7 +346,7 @@ def build_screen(parent: ctk.CTkFrame) -> None:
             name_lbl.pack(pady=(0, 2))
             name_lbl.bind("<Button-1>", lambda _e, cid=case["id"]: render_case_detail(cid))
 
-            sub_text = "Бесплатный (Terraria)" if case["type"] == "free" else "Праздничный"
+            sub_text = case.get("subtitle", "Сундук")
             ctk.CTkLabel(
                 card,
                 text=sub_text,
