@@ -1,18 +1,14 @@
 {
-  "coins": 8615,
-  "click_power": 60,
-  "total_clicks": 3060,
-  "chests_opened": 16,
-  "inventory": [
-    17,
-    17,
-    17
-  ],
+  "coins": 2365,
+  "click_power": 63,
+  "total_clicks": 3111,
+  "chests_opened": 18,
+  "inventory": [],
   "collection": [],
   "remaining_cooldowns": {
-    "wooden": 30,
-    "golden": 330,
-    "sky": 630,
-    "hell": 930
+    "wooden": 150,
+    "golden": 145,
+    "sky": 445,
+    "hell": 745
   }
 }
