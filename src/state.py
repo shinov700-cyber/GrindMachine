@@ -16,13 +16,20 @@ RARITIES = {
 }
 
 CASES = [
+    # Бесплатные (Terraria-стиль)
     {"id": "wooden", "name": "Деревянный сундук", "type": "free", "cooldown": 300},
     {"id": "golden", "name": "Золотой сундук", "type": "free", "cooldown": 600},
     {"id": "sky", "name": "Небесный сундук", "type": "free", "cooldown": 900},
     {"id": "hell", "name": "Адский сундук", "type": "free", "cooldown": 1200},
+    {"id": "jungle", "name": "Джунглевый сундук", "type": "free", "cooldown": 1500},
+    {"id": "biome", "name": "Биомный сундук", "type": "free", "cooldown": 1800},
+    # Платные тематические
     {"id": "new_year", "name": "Новогодний сундук", "type": "paid", "price": 500},
     {"id": "birthday", "name": "Деньрожденьческий сундук", "type": "paid", "price": 750},
     {"id": "halloween", "name": "Хеллоуинский сундук", "type": "paid", "price": 1000},
+    {"id": "cyberpunk", "name": "Киберпанк-сундук", "type": "paid", "price": 1500},
+    {"id": "space", "name": "Космический сундук", "type": "paid", "price": 2500},
+    {"id": "dragon", "name": "Драконий сундук", "type": "paid", "price": 5000},
 ]
 
 ITEMS = [
@@ -46,6 +53,16 @@ ITEMS = [
     {"id": 14, "name": "Огненный цветок", "rarity": "epic", "price": 550, "case_id": "hell"},
     {"id": 15, "name": "Клинок ночи", "rarity": "mythic", "price": 1100, "case_id": "hell"},
     {"id": 16, "name": "Терра-меч", "rarity": "legendary", "price": 2500, "case_id": "hell"},
+    # Джунглевый сундук
+    {"id": 32, "name": "Жало шершня", "rarity": "rare", "price": 140, "case_id": "jungle"},
+    {"id": 33, "name": "Шипастый чакрам", "rarity": "super_rare", "price": 340, "case_id": "jungle"},
+    {"id": 34, "name": "Травяной клинок", "rarity": "epic", "price": 680, "case_id": "jungle"},
+    {"id": 35, "name": "Посох пигмеев", "rarity": "mythic", "price": 1350, "case_id": "jungle"},
+    # Биомный сундук
+    {"id": 36, "name": "Проклятое пламя", "rarity": "super_rare", "price": 420, "case_id": "biome"},
+    {"id": 37, "name": "Теневой посох", "rarity": "epic", "price": 820, "case_id": "biome"},
+    {"id": 38, "name": "Вампирские ножи", "rarity": "mythic", "price": 1650, "case_id": "biome"},
+    {"id": 39, "name": "Бич Исказителя", "rarity": "legendary", "price": 3400, "case_id": "biome"},
     # Новогодний сундук
     {"id": 17, "name": "Мандаринка", "rarity": "common", "price": 80, "case_id": "new_year"},
     {"id": 18, "name": "Елочная игрушка", "rarity": "rare", "price": 220, "case_id": "new_year"},
@@ -64,7 +81,26 @@ ITEMS = [
     {"id": 29, "name": "Плащ вампира", "rarity": "mythic", "price": 1700, "case_id": "halloween"},
     {"id": 30, "name": "Метла ведьмы", "rarity": "legendary", "price": 3200, "case_id": "halloween"},
     {"id": 31, "name": "Коса Всадника", "rarity": "chromatic", "price": 10000, "case_id": "halloween"},
+    # Киберпанк-сундук
+    {"id": 40, "name": "Старый чип памяти", "rarity": "common", "price": 250, "case_id": "cyberpunk"},
+    {"id": 41, "name": "Неоновый визор", "rarity": "rare", "price": 600, "case_id": "cyberpunk"},
+    {"id": 42, "name": "Имплант Сандевистан", "rarity": "mythic", "price": 2400, "case_id": "cyberpunk"},
+    {"id": 43, "name": "Крылья Кибер-ангела", "rarity": "legendary", "price": 4800, "case_id": "cyberpunk"},
+    {"id": 44, "name": "Нейро-катана Арасаки", "rarity": "chromatic", "price": 15000, "case_id": "cyberpunk"},
+    # Космический сундук
+    {"id": 45, "name": "Лунный камень", "rarity": "common", "price": 400, "case_id": "space"},
+    {"id": 46, "name": "Плазменный бластер", "rarity": "super_rare", "price": 1100, "case_id": "space"},
+    {"id": 47, "name": "Скафандр Гагарина", "rarity": "epic", "price": 2500, "case_id": "space"},
+    {"id": 48, "name": "Звёздный крейсер", "rarity": "legendary", "price": 7500, "case_id": "space"},
+    {"id": 49, "name": "Сингулярность в банке", "rarity": "chromatic", "price": 25000, "case_id": "space"},
+    # Драконий сундук
+    {"id": 50, "name": "Чешуя виверны", "rarity": "rare", "price": 900, "case_id": "dragon"},
+    {"id": 51, "name": "Драконий клык", "rarity": "super_rare", "price": 2200, "case_id": "dragon"},
+    {"id": 52, "name": "Огненное дыхание", "rarity": "mythic", "price": 5500, "case_id": "dragon"},
+    {"id": 53, "name": "Яйцо золотого дракона", "rarity": "legendary", "price": 14000, "case_id": "dragon"},
+    {"id": 54, "name": "Сердце Древнего Дракона", "rarity": "chromatic", "price": 50000, "case_id": "dragon"},
 ]
+
 
 
 def get_item_by_id(item_id: int):
@@ -82,7 +118,15 @@ class GameState:
         self.chests_opened = 0
         self.inventory = []
         self.collection = []
-        self.remaining_cooldowns = {"wooden": 0, "golden": 0, "sky": 0, "hell": 0}
+        self.remaining_cooldowns = {
+            "wooden": 0,
+            "golden": 0,
+            "sky": 0,
+            "hell": 0,
+            "jungle": 0,
+            "biome": 0,
+        }
+
         self.load()
 
     def save(self):
