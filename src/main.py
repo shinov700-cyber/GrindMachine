@@ -14,7 +14,9 @@ ctk.set_default_color_theme("blue")
 app = ctk.CTk()
 app.title("Grind Machine")
 app.geometry("1100x700")
-app.resizable(False, False)
+app.resizable(True, True)
+app.minsize(1100, 700)
+
 
 # ===== Боковая панель =====
 sidebar = ctk.CTkFrame(app, width=200, corner_radius=0)
