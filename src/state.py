@@ -17,20 +17,22 @@ RARITIES = {
 
 CASES = [
     # Бесплатные (Terraria-стиль)
-    {"id": "wooden", "name": "Деревянный сундук", "type": "free", "cooldown": 300},
-    {"id": "golden", "name": "Золотой сундук", "type": "free", "cooldown": 600},
-    {"id": "sky", "name": "Небесный сундук", "type": "free", "cooldown": 900},
-    {"id": "hell", "name": "Адский сундук", "type": "free", "cooldown": 1200},
-    {"id": "jungle", "name": "Джунглевый сундук", "type": "free", "cooldown": 1500},
-    {"id": "biome", "name": "Биомный сундук", "type": "free", "cooldown": 1800},
-    # Платные тематические
-    {"id": "new_year", "name": "Новогодний сундук", "type": "paid", "price": 500},
-    {"id": "birthday", "name": "Деньрожденьческий сундук", "type": "paid", "price": 750},
-    {"id": "halloween", "name": "Хеллоуинский сундук", "type": "paid", "price": 1000},
-    {"id": "cyberpunk", "name": "Киберпанк-сундук", "type": "paid", "price": 1500},
-    {"id": "space", "name": "Космический сундук", "type": "paid", "price": 2500},
-    {"id": "dragon", "name": "Драконий сундук", "type": "paid", "price": 5000},
+    {"id": "wooden", "name": "Деревянный сундук", "type": "free", "cooldown": 300, "subtitle": "Бесплатный (Terraria)", "color": "#3498DB"},
+    {"id": "golden", "name": "Золотой сундук", "type": "free", "cooldown": 600, "subtitle": "Бесплатный (Terraria)", "color": "#3498DB"},
+    {"id": "sky", "name": "Небесный сундук", "type": "free", "cooldown": 900, "subtitle": "Бесплатный (Terraria)", "color": "#3498DB"},
+    {"id": "hell", "name": "Адский сундук", "type": "free", "cooldown": 1200, "subtitle": "Бесплатный (Terraria)", "color": "#3498DB"},
+    {"id": "jungle", "name": "Джунглевый сундук", "type": "free", "cooldown": 1500, "subtitle": "Бесплатный (Terraria)", "color": "#2ECC71"},
+    {"id": "biome", "name": "Биомный сундук", "type": "free", "cooldown": 1800, "subtitle": "Бесплатный (Terraria)", "color": "#1ABC9C"},
+    # Платные праздничные
+    {"id": "new_year", "name": "Новогодний сундук", "type": "paid", "price": 500, "subtitle": "Праздничный", "color": "#E67E22"},
+    {"id": "birthday", "name": "Деньрожденьческий сундук", "type": "paid", "price": 750, "subtitle": "Праздничный", "color": "#E67E22"},
+    {"id": "halloween", "name": "Хеллоуинский сундук", "type": "paid", "price": 1000, "subtitle": "Праздничный", "color": "#E67E22"},
+    # Платные тематические (у каждого свой цвет обводки!)
+    {"id": "cyberpunk", "name": "Киберпанк-сундук", "type": "paid", "price": 1500, "subtitle": "Тематический", "color": "#00F0FF"},
+    {"id": "space", "name": "Космический сундук", "type": "paid", "price": 2500, "subtitle": "Тематический", "color": "#9B59B6"},
+    {"id": "dragon", "name": "Драконий сундук", "type": "paid", "price": 5000, "subtitle": "Легендарный", "color": "#E74C3C"},
 ]
+
 
 ITEMS = [
     # Деревянный сундук
