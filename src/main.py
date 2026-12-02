@@ -1,3 +1,4 @@
+from state import state
 import customtkinter as ctk
 
 from screens import (
@@ -71,5 +72,13 @@ for key, (label_text, _) in screens.items():
 
 # Стартовый экран при запуске
 open_screen("clicker")
+
+
+
+def game_clock():
+    state.tick_cooldowns()
+    app.after(1000, game_clock)
+
+app.after(1000, game_clock)
 
 app.mainloop()
