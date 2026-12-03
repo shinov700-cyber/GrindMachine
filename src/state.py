@@ -2,6 +2,26 @@ import json
 import os
 import random
 
+RARITY_ORDER = {
+    "chromatic": 0,
+    "legendary": 1,
+    "mythic": 2,
+    "epic": 3,
+    "super_rare": 4,
+    "rare": 5,
+    "common": 6,
+}
+
+
+def sort_items_by_rarity(item_ids: list[int]) -> list[int]:
+    def key(item_id):
+        item = get_item_by_id(item_id)
+        if not item:
+            return 99
+        return RARITY_ORDER.get(item["rarity"], 99)
+
+    return sorted(item_ids, key=key)
+
 SAVE_FILE = "save_data.json"
 MAX_INVENTORY = 200
 

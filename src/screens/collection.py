@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from state import RARITIES, get_item_by_id, state
+from state import RARITIES, get_item_by_id, state, sort_items_by_rarity
 
 
 def build_screen(parent: ctk.CTkFrame) -> None:
@@ -37,7 +37,8 @@ def build_screen(parent: ctk.CTkFrame) -> None:
     grid_frame.pack(fill="both", expand=True, padx=20, pady=10)
     grid_frame.grid_columnconfigure((0, 1, 2, 3), weight=1, uniform="col")
 
-    for index, item_id in enumerate(state.collection):
+    sorted_collection = sort_items_by_rarity(state.collection)
+    for index, item_id in enumerate(sorted_collection):
         item = get_item_by_id(item_id)
         if not item:
             continue

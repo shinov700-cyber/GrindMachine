@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from state import MAX_INVENTORY, RARITIES, get_item_by_id, state
+from state import MAX_INVENTORY, RARITIES, get_item_by_id, state, sort_items_by_rarity
 
 
 def build_screen(parent: ctk.CTkFrame) -> None:
@@ -106,7 +106,9 @@ def build_screen(parent: ctk.CTkFrame) -> None:
             ).grid(row=0, column=0, columnspan=4, pady=80)
             return
 
-        for idx, item_id in enumerate(state.inventory):
+        sorted_inventory = sort_items_by_rarity(state.inventory)
+
+        for idx, item_id in enumerate(sorted_inventory):
             item = get_item_by_id(item_id)
             if not item:
                 continue
@@ -157,7 +159,9 @@ def build_screen(parent: ctk.CTkFrame) -> None:
             ).pack(pady=1)
 
             def sell_single(i=idx, name=item["name"]):
-                earned = state.sell_inventory_indices([i])
+                # Нужно найти реальный индекс в state.inventory
+                real_index = state.inventory.index(item_id)
+                earned = state.sell_inventory_indices([real_index])
                 status_label.configure(
                     text=f"Продано: {name} (+{earned} коинов)",
                     text_color="#2ECC71",
@@ -172,7 +176,8 @@ def build_screen(parent: ctk.CTkFrame) -> None:
                     )
                     return
 
-                state.inventory.pop(i)
+                real_index = state.inventory.index(item_id)
+                state.inventory.pop(real_index)
                 state.add_item_to_collection(item_id)
                 status_label.configure(
                     text=f"{name} добавлен в коллекцию!",
@@ -223,8 +228,17 @@ def build_screen(parent: ctk.CTkFrame) -> None:
     def on_sell_selected():
         if not selected_indices:
             return
-        count = len(selected_indices)
-        earned = state.sell_inventory_indices(list(selected_indices))
+
+        # Переводим индексы из отсортированного списка в реальные
+        sorted_inv = sort_items_by_rarity(state.inventory)
+        real_indices = []
+        for i in selected_indices:
+            if 0 <= i < len(sorted_inv):
+                item_id = sorted_inv[i]
+                real_indices.append(state.inventory.index(item_id))
+
+        count = len(real_indices)
+        earned = state.sell_inventory_indices(real_indices)
         status_label.configure(
             text=f"Продано предметов: {count} (+{earned} коинов)!",
             text_color="#2ECC71",
