@@ -24,7 +24,6 @@ def build_screen(parent: ctk.CTkFrame) -> None:
     )
     balance_label.pack(side="right")
 
-    # Панель массовых действий
     controls = ctk.CTkFrame(parent, fg_color="transparent")
     controls.pack(fill="x", padx=25, pady=(5, 10))
 
@@ -165,15 +164,48 @@ def build_screen(parent: ctk.CTkFrame) -> None:
                 )
                 render_items()
 
+            def add_to_collection(i=idx, item_id=item_id, name=item["name"]):
+                if item_id in state.collection:
+                    status_label.configure(
+                        text=f"{name} уже есть в коллекции",
+                        text_color="#E67E22",
+                    )
+                    return
+
+                state.inventory.pop(i)
+                state.add_item_to_collection(item_id)
+                status_label.configure(
+                    text=f"{name} добавлен в коллекцию!",
+                    text_color="#9B59B6",
+                )
+                render_items()
+
+            buttons_frame = ctk.CTkFrame(card, fg_color="transparent")
+            buttons_frame.pack(fill="x", padx=8, pady=(4, 10))
+
+            already_in_collection = item_id in state.collection
+
             ctk.CTkButton(
-                card,
-                text=f"Продать (+{item['price']})",
+                buttons_frame,
+                text="В коллекцию" if not already_in_collection else "Уже в коллекции",
                 height=28,
+                font=ctk.CTkFont(size=12, weight="bold"),
+                fg_color="#8E44AD" if not already_in_collection else "#555555",
+                hover_color="#6C3483" if not already_in_collection else "#555555",
+                state="normal" if not already_in_collection else "disabled",
+                command=add_to_collection,
+            ).pack(side="left", expand=True, fill="x", padx=(0, 4))
+
+            ctk.CTkButton(
+                buttons_frame,
+                text=f"+{item['price']}",
+                height=28,
+                width=70,
                 font=ctk.CTkFont(size=12, weight="bold"),
                 fg_color="#27AE60",
                 hover_color="#1E8449",
                 command=sell_single,
-            ).pack(fill="x", padx=10, pady=(6, 10))
+            ).pack(side="right")
 
     def on_select_all():
         if not state.inventory:
