@@ -1,6 +1,7 @@
 import json
 import os
 import random
+import sys
 
 RARITY_ORDER = {
     "chromatic": 0,
@@ -22,7 +23,19 @@ def sort_items_by_rarity(item_ids: list[int]) -> list[int]:
 
     return sorted(item_ids, key=key)
 
-SAVE_FILE = "save_data.json"
+
+def get_save_path():
+    if getattr(sys, "frozen", False):
+        # Запущено как .exe — сохраняем рядом с exe
+        base_path = os.path.dirname(sys.executable)
+    else:
+        # Запущено как скрипт — сохраняем в корне проекта
+        base_path = os.path.dirname(os.path.abspath(__file__))
+        base_path = os.path.dirname(base_path)
+    return os.path.join(base_path, "save_data.json")
+
+
+SAVE_FILE = get_save_path()
 MAX_INVENTORY = 200
 
 RARITIES = {
@@ -47,12 +60,11 @@ CASES = [
     {"id": "new_year", "name": "Новогодний сундук", "type": "paid", "price": 500, "subtitle": "Праздничный", "color": "#E67E22"},
     {"id": "birthday", "name": "Деньрожденьческий сундук", "type": "paid", "price": 750, "subtitle": "Праздничный", "color": "#E67E22"},
     {"id": "halloween", "name": "Хеллоуинский сундук", "type": "paid", "price": 1000, "subtitle": "Праздничный", "color": "#E67E22"},
-    # Платные тематические (у каждого свой цвет обводки!)
+    # Платные тематические
     {"id": "cyberpunk", "name": "Киберпанк-сундук", "type": "paid", "price": 1500, "subtitle": "Тематический", "color": "#00F0FF"},
     {"id": "space", "name": "Космический сундук", "type": "paid", "price": 2500, "subtitle": "Тематический", "color": "#9B59B6"},
     {"id": "dragon", "name": "Драконий сундук", "type": "paid", "price": 5000, "subtitle": "Легендарный", "color": "#E74C3C"},
 ]
-
 
 ITEMS = [
     # Деревянный сундук
@@ -124,7 +136,6 @@ ITEMS = [
 ]
 
 
-
 def get_item_by_id(item_id: int):
     for item in ITEMS:
         if item["id"] == item_id:
@@ -148,7 +159,6 @@ class GameState:
             "jungle": 0,
             "biome": 0,
         }
-
         self.load()
 
     def save(self):
@@ -245,7 +255,6 @@ class GameState:
         if item:
             self.coins += item["price"]
             self.save()
-
 
     def sell_inventory_indices(self, indices: list[int]) -> int:
         earned = 0
