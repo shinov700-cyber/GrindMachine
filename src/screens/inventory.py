@@ -99,7 +99,7 @@ def build_screen(parent: ctk.CTkFrame) -> None:
         if not state.inventory:
             ctk.CTkLabel(
                 grid_frame,
-                text="Инвентарь пока пуст.\nОткрой сундуки и отправь предметы сюда!",
+                text="Инвентарь пуст\n\nОткрой сундуки и отправь предметы сюда,\nчтобы потом продать или добавить в коллекцию.",
                 font=ctk.CTkFont(size=16),
                 text_color="#888888",
                 justify="center",
@@ -159,7 +159,6 @@ def build_screen(parent: ctk.CTkFrame) -> None:
             ).pack(pady=1)
 
             def sell_single(i=idx, name=item["name"]):
-                # Нужно найти реальный индекс в state.inventory
                 real_index = state.inventory.index(item_id)
                 earned = state.sell_inventory_indices([real_index])
                 status_label.configure(
@@ -229,7 +228,6 @@ def build_screen(parent: ctk.CTkFrame) -> None:
         if not selected_indices:
             return
 
-        # Переводим индексы из отсортированного списка в реальные
         sorted_inv = sort_items_by_rarity(state.inventory)
         real_indices = []
         for i in selected_indices:

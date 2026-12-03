@@ -1,14 +1,16 @@
 import customtkinter as ctk
-from state import RARITIES, get_item_by_id, state, sort_items_by_rarity
+from state import RARITIES, get_item_by_id, state, sort_items_by_rarity, ITEMS
 
 
 def build_screen(parent: ctk.CTkFrame) -> None:
     header = ctk.CTkFrame(parent, fg_color="transparent")
     header.pack(fill="x", padx=25, pady=(15, 5))
 
+    total_items = len(ITEMS)
+
     title_label = ctk.CTkLabel(
         header,
-        text=f"Коллекция ({len(state.collection)})",
+        text=f"Коллекция ({len(state.collection)}/{total_items})",
         font=ctk.CTkFont(size=26, weight="bold"),
     )
     title_label.pack(side="left")
@@ -24,7 +26,7 @@ def build_screen(parent: ctk.CTkFrame) -> None:
     if not state.collection:
         empty_label = ctk.CTkLabel(
             parent,
-            text="Коллекция пока пуста.\nДобавляй предметы из сундуков, чтобы они появились здесь.",
+            text="Коллекция пока пуста\n\nОткрывай сундуки и сохраняй предметы,\nчтобы заполнять свою коллекцию.",
             font=ctk.CTkFont(size=16),
             text_color="#B0B0B0",
             justify="center",
@@ -32,12 +34,12 @@ def build_screen(parent: ctk.CTkFrame) -> None:
         empty_label.pack(expand=True)
         return
 
-    # Сетка предметов
     grid_frame = ctk.CTkScrollableFrame(parent, fg_color="transparent")
     grid_frame.pack(fill="both", expand=True, padx=20, pady=10)
     grid_frame.grid_columnconfigure((0, 1, 2, 3), weight=1, uniform="col")
 
     sorted_collection = sort_items_by_rarity(state.collection)
+
     for index, item_id in enumerate(sorted_collection):
         item = get_item_by_id(item_id)
         if not item:
