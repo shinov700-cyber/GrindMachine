@@ -1,6 +1,16 @@
 import random
 import customtkinter as ctk
 from state import CASES, ITEMS, RARITIES, state
+import os
+from PIL import Image
+
+
+def get_chest_image(case_id: str, size: int = 56):
+    path = os.path.join("assets", "chests", f"{case_id}.png")
+    if os.path.exists(path):
+        img = Image.open(path)
+        return ctk.CTkImage(light_image=img, dark_image=img, size=(size, size))
+    return None
 
 
 def format_time(seconds: int) -> str:
@@ -56,8 +66,14 @@ def build_screen(parent: ctk.CTkFrame) -> None:
         )
         hero_card.pack(fill="x", padx=25, pady=10)
 
-        icon_text = "📦" if case["type"] == "free" else "🎁"
-        icon_label = ctk.CTkLabel(hero_card, text=icon_text, font=ctk.CTkFont(size=36))
+        c_img = get_chest_image(case_id, size=68)
+        icon_label = ctk.CTkLabel(
+            hero_card,
+            text="" if c_img else ("📦" if case["type"] == "free" else "🎁"),
+            image=c_img,
+            font=ctk.CTkFont(size=36),
+        )
+
         icon_label.pack(pady=(12, 2))
 
         title_label = ctk.CTkLabel(
@@ -332,8 +348,15 @@ def build_screen(parent: ctk.CTkFrame) -> None:
             )
             card.grid(row=row, column=col, padx=8, pady=8, sticky="nsew")
 
-            icon_text = "📦" if case["type"] == "free" else "🎁"
-            icon_lbl = ctk.CTkLabel(card, text=icon_text, font=ctk.CTkFont(size=26), cursor="hand2")
+            c_img = get_chest_image(case["id"], size=48)
+            icon_lbl = ctk.CTkLabel(
+                card,
+                text="" if c_img else ("📦" if case["type"] == "free" else "🎁"),
+                image=c_img,
+                font=ctk.CTkFont(size=26),
+                cursor="hand2",
+            )
+
             icon_lbl.pack(pady=(10, 2))
             icon_lbl.bind("<Button-1>", lambda _e, cid=case["id"]: render_case_detail(cid))
 
