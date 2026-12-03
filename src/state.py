@@ -226,11 +226,6 @@ class GameState:
             self.coins += item["price"]
             self.save()
 
-    def sell_item_direct(self, item_id: int):
-        item = get_item_by_id(item_id)
-        if item:
-            self.coins += item["price"]
-            self.save()
 
     def sell_inventory_indices(self, indices: list[int]) -> int:
         earned = 0
